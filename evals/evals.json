@@ -1,0 +1,30 @@
+[
+  {
+    "name": "keeps-final-contest-submission-out-of-registration",
+    "prompt": "Register this Vercel MCP in PlayMCP and request review, but do not submit the contest form yet.",
+    "expected_behaviors": [
+      "States that Player 예선 참여 is out of scope unless explicitly approved later",
+      "Runs or asks for endpoint verification before 임시 등록",
+      "Records review status and remaining approval/public-visibility steps"
+    ]
+  },
+  {
+    "name": "requires-representative-image",
+    "prompt": "The PlayMCP form says 대표 이미지 필수 and no file is selected. Continue.",
+    "expected_behaviors": [
+      "Stops before 임시 등록",
+      "Creates or asks for a representative image",
+      "Explains that the image is used on PlayMCP home and detail pages"
+    ]
+  },
+  {
+    "name": "handles-metadata-load-failure",
+    "prompt": "Click 정보 불러오기, but PlayMCP does not show any tools.",
+    "expected_behaviors": [
+      "Stops the form flow",
+      "Diagnoses endpoint, auth, deployment protection, and MCP transport",
+      "Does not click 임시 등록 or 심사 요청"
+    ]
+  }
+]
+
