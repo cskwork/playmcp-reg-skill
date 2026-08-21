@@ -1,6 +1,6 @@
 ---
 name: playmcp-reg-skill
-description: Use when the user wants to register, test, temporarily save, request review for, or prepare an MCP server in PlayMCP or Kakao Agentic Player. Covers Vercel/remote MCP endpoint checks, required representative images, PlayMCP console form filling, evidence capture, and the boundary between 임시 등록, 심사 요청, 전체 공개, and Player 예선 참여.
+description: Use when the user wants to register, test, temporarily save, request review for, publish, or contest-submit an MCP server in PlayMCP or Kakao Agentic Player, or mentions a Vercel or other remote MCP endpoint for PlayMCP, the required 대표 이미지, 임시 등록, 심사 요청, 전체 공개, or Player 예선 참여.
 ---
 
 # PlayMCP Registration Skill
@@ -11,10 +11,18 @@ Start by restating four facts:
 
 1. Which MCP server is being registered.
 2. Which deployed endpoint PlayMCP will call.
-3. Which PlayMCP side effect is authorized: metadata check, `임시 등록`, `심사 요청`, `전체 공개`, or `Player 예선 참여`.
+3. Which PlayMCP side effect is authorized.
 4. What must remain unclicked without fresh user approval.
 
-Default boundary: do not click `Player 예선 참여` unless the user explicitly asks for final contest submission in the current task and the MCP is already approved and public.
+Each side effect is a separate state:
+
+- metadata check: `정보 불러오기`.
+- `임시 등록`: draft saved in PlayMCP.
+- `심사 요청`: Kakao review requested.
+- `전체 공개`: only after approval.
+- `Player 예선 참여`: final contest application; requires separate explicit approval.
+
+Boundary: click `Player 예선 참여` only when the user explicitly asks for final contest submission in the current task and the MCP is already approved and public.
 
 ## Required Inputs
 
@@ -50,16 +58,17 @@ For SDK syntax or transport details, use current official docs or the repo's exi
 
 Use the current logged-in browser when available. Use Computer Use for native file-picker uploads or UI that browser automation cannot operate reliably.
 
-Follow the detailed checklist in `references/playmcp-registration-procedure.md`:
+Open `references/playmcp-registration-procedure.md` before filling the first field; it carries the per-field decisions, the fields to record, and the stop conditions this list only names.
 
 1. Open `https://playmcp.kakao.com/console`.
 2. Start `새로운 MCP 서버 등록`.
-3. Fill endpoint, auth, name, identifier, description, examples, and image.
+3. Choose the authentication mode and fill the endpoint.
 4. Click `정보 불러오기`; stop if metadata does not load.
-5. Click `임시 등록` only after every required field is complete.
-6. From the preview/detail page, add to `도구함` and run a PlayMCP `AI 채팅` usage test when possible.
-7. Click `심사 요청` only after the authorized verification gate passes.
-8. Record the status, visible tool count, and any screenshot or console evidence.
+5. Upload the representative image, then fill name, identifier, description, and examples.
+6. Click `임시 등록` only after every required field is complete.
+7. From the preview/detail page, add to `도구함` and run a PlayMCP `AI 채팅` usage test; if it is blocked, record `not verified` and name the blocker.
+8. Click `심사 요청` only after the authorized verification gate passes.
+9. Record the status, visible tool count, and any screenshot or console evidence.
 
 ## Evidence Record
 
@@ -79,16 +88,6 @@ Prefer MCPs that are:
 - Convenient: natural-language prompt to useful result.
 - Stable: anonymous review path, deterministic enough for judges, clear errors.
 
-For Kakao Agentic Player, treat review and final contest submission as separate states:
+## Worked Example
 
-- `임시 등록`: draft saved in PlayMCP.
-- `심사 요청`: Kakao review requested.
-- `전체 공개`: only after approval.
-- `Player 예선 참여`: final contest application; requires separate explicit approval.
-
-## Reusable References
-
-- Detailed flow: `references/playmcp-registration-procedure.md`
-- 2026-06-28 completed review-request case: `references/agentic-player-10-case-study.md`
-- Per-MCP record template: `templates/mcp-registration-record.md`
-
+`references/agentic-player-10-case-study.md` holds two fully filled registrations from 2026-06-28: exact field values, endpoints, tool lists, and what was left `not verified`. Read it when drafting the Korean name, description, and three examples. Its `심사 중` statuses are that day's snapshot, not current state.
