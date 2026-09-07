@@ -1,18 +1,13 @@
 ---
 name: playmcp-reg-skill
-description: Use when the user wants to register, test, temporarily save, request review for, publish, or contest-submit an MCP server in PlayMCP or Kakao Agentic Player, or mentions a Vercel or other remote MCP endpoint for PlayMCP, the required 대표 이미지, 임시 등록, 심사 요청, 전체 공개, or Player 예선 참여.
+description: Prepare, test, and register MCP servers in PlayMCP or Kakao Agentic Player, including representative images, draft saves, review requests, public release, and explicitly authorized contest submission.
 ---
 
 # PlayMCP Registration Skill
 
 ## Decision Frame
 
-Start by restating four facts:
-
-1. Which MCP server is being registered.
-2. Which deployed endpoint PlayMCP will call.
-3. Which PlayMCP side effect is authorized.
-4. What must remain unclicked without fresh user approval.
+Identify the server, deployed endpoint, authorized registration state, and any unapproved next action. Reuse explicit authorization already given for that exact action; new registration states require their own authorization.
 
 Each side effect is a separate state:
 
